@@ -189,6 +189,28 @@ function RentalsPage() {
     });
   }, [category, query]);
 
+  // Load the Goodshuffle Pro web-components library directly on this page.
+  // This app is a plain Vite SPA (no TanStack Start / SSR), so the
+  // `scripts` entry declared in this route's `head()` config above is never
+  // actually injected into the document (there is no <HeadContent /> in
+  // __root.jsx to render it). Without the library, <gspro-wishlist-config>
+  // and <gspro-item-gallery> stay undefined custom elements and no products
+  // are fetched from the Goodshuffle Pro dashboard. Injecting the script
+  // manually here guarantees the widget loads and the live inventory shows.
+  useEffect(() => {
+    if (document.querySelector("script[data-gspro-wc]")) return;
+    const moduleScript = document.createElement("script");
+    moduleScript.type = "module";
+    moduleScript.src = "https://unpkg.com/@goodshuffle/gspro-wc@0.5.11/dist/gspro-wc/gspro-wc.esm.js";
+    moduleScript.setAttribute("data-gspro-wc", "true");
+    document.head.appendChild(moduleScript);
+    const legacyScript = document.createElement("script");
+    legacyScript.setAttribute("nomodule", "");
+    legacyScript.src = "https://unpkg.com/@goodshuffle/gspro-wc@0.5.11/dist/gspro-wc/gspro-wc.js";
+    legacyScript.setAttribute("data-gspro-wc", "true");
+    document.head.appendChild(legacyScript);
+  }, []);
+
   // Force Goodshuffle gallery to auto-load all items on mount (bypass the empty
   // default state). We poll the DOM for the embedded Search button and click it
   // with an empty query, which the widget treats as "show everything".
