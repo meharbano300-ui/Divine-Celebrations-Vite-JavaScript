@@ -1,29 +1,22 @@
-# Welcome to your Lovable project
+# Divin Celebration
 
-This project was built with [Lovable](https://lovable.dev).
+A modern, responsive web application designed and built for seamless performance and an intuitive user experience.
 
-## Build with Lovable
+## ✨ Features
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+- **Modern UI/UX:** Clean, responsive interface styled with Tailwind CSS.
+- **Type-Safe Architecture:** Built with TypeScript for reliability and maintainability.
+- **Fast Performance:** Powered by React and TanStack Start for smooth navigation and rendering.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is completely yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## 🛠️ Tech Stack
 
-## Development
+- **Framework:** TanStack Start / React
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## 🚀 Getting Started
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+To run this project locally on your machine, follow these steps:
 
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+1. **Clone the repository:**
+   ```sh
